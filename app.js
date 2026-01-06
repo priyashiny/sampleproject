@@ -1,23 +1,23 @@
 const express = require("express");
 const mongoose = require("mongoose");
+const path = require("path");
 
 const app = express();
 app.use(express.json());
 
-// DB connection
-mongoose.connect("mongodb://127.0.0.1:27017/libraryDB")
-  .then(() => {
-    console.log("Database connected");
-  })
-  .catch((err) => {
-    console.log("DB error", err);
-  });
+// Serve frontend
+app.use(express.static(path.join(__dirname, "public")));
 
-// routes
+// MongoDB connection
+mongoose.connect("mongodb://127.0.0.1:27017/libraryDB")
+  .then(() => console.log("Database connected"))
+  .catch(err => console.log(err));
+
+// Routes
 const bookRoutes = require("./routes/bookRoutes");
 app.use("/books", bookRoutes);
 
-// server start
+// Start server
 app.listen(3000, () => {
-  console.log("Server started on port 3000");
+  console.log("Server running on port 3000");
 });
